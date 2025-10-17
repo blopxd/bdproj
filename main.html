@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎉 Happy Birthday Bestie 🎉</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #111;
+      color: white;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    h1, h2 {
+      margin: 1rem 0;
+    }
+
+    /* Landing */
+    #landing {
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+        url('bg.jfif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: white; /* change text to white to stand out */
+}
+
+    #landing button {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #111;
+      color: white;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    /* Rotating Disk */
+    .music-disk-container {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .disk {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #222 20%, #000 80%);
+      border: 6px solid #444;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      background-image: url('a13cbe74-9298-4da0-a3da-c58ad16b5b08.jfif');
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+    .disk.rotate {
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Circuit */
+    /* Circuit */
+    #circuit {
+     background: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+    url('bg.jfif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: white;
+}
+
+/* Pav Bhaji Game */
+    #game {
+    background: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+    url('bg.jfif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: white;
+}
+
+/* Letter */
+    #letter {
+    background: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+    url('bg.jfif');
+     background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: white;
+}
+
+    .board {
+      background: #1a1a1a;
+      padding: 2rem;
+      border: 2px solid #0f0;
+      border-radius: 12px;
+      display: inline-block;
+      position: relative;
+    }
+    .led {
+      width: 20px;
+      height: 20px;
+      background: #222;
+      border-radius: 50%;
+      display: inline-block;
+      margin: 0.5rem;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .led.on {
+      background: lime;
+      box-shadow: 0 0 10px lime;
+    }
+    .run-btn {
+      margin-top: 1rem;
+      background: lime;
+      color: #111;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+  
+    .ingredients, .plate {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .item {
+      width: 80px;
+      height: 80px;
+      background: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .plate {
+      background: #ebb051;
+      border: 2px dashed #111;
+      min-height: 120px;
+      width: 300px;
+      border-radius: 12px;
+      align-items: center;
+      flex-direction: column;
+      transition: background 0.3s;
+    }
+    .plate.over {
+      background: #edba6d;
+    }
+    #pavBhajiImage {
+      display: block;
+      margin: 10px auto 0;
+      width: 150px;
+      border-radius: 8px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    #pavBhajiImage.show {
+      opacity: 1;
+    }
+
+    textarea {
+      width: 90%;
+      max-width: 600px;
+      height: 200px;
+      padding: 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 1rem;
+    }
+    .save-letter {
+      padding: 0.7rem 1.3rem;
+      background: orange;
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LANDING -->
+  <section id="landing">
+    <h1>🎉 Happy Birthday Bestie! 🎉</h1>
+    <button onclick="document.getElementById('circuit').scrollIntoView()">Click to Start</button>
+
+    <!-- Rotating Disk Music Player -->
+    <div class="music-disk-container">
+      <div class="disk" id="musicDisk"></div>
+      <p>Click the disk to play/pause “Sapphire” 🎧</p>
+      <audio id="birthdaySong" src="./sapphire.mp3"></audio>
+    </div>
+  </section>
+
+  <!-- CIRCUIT -->
+  <section id="circuit">
+    <h2>🔌 Birthday Circuit</h2>
+    <div class="board">
+      <div class="led" id="led1"></div>
+      <div class="led" id="led2"></div>
+      <div class="led" id="led3"></div>
+      <div class="led" id="led4"></div>
+      <div class="led" id="led5"></div>
+      <button class="run-btn" onclick="runCircuit()">Run Birthday Program ▶️</button>
+    </div>
+  </section>
+
+  <!-- PAV BHAJI GAME -->
+  <section id="game">
+    <h2>🍛 Assemble Your Pav Bhaji!</h2>
+    <p>Drag the ingredients into the plate 🎯</p>
+    <div class="ingredients">
+      <div class="item" draggable="true" data-name="Pav">🥖 Pav</div>
+      <div class="item" draggable="true" data-name="Bhaji">🍲 Bhaji</div>
+      <div class="item" draggable="true" data-name="Butter">🧈 Butter</div>
+      <div class="item" draggable="true" data-name="Onion">🧅 Onion</div>
+    </div>
+    <div class="plate" id="plate">Drop here 🍽️</div>
+    <p id="gameStatus"></p>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <h2>💌 A Special Letter</h2>
+    <p>here's a lil message for you </p>
+    <textarea id="letterText" >happy birthday mitali tai! I hope you have a very slay year ahead and I HOPE YOU KNOW THAT YOU DESERVE ALL THE HAPPINESS IN THE WORLD BBG. you've always been my fav sister AND YOU'LL ALWAYS BE MY FAVORITE SISTER HEHEHE.from the bottom of my heart i truly truly wish you happiness bbg.thankyou for always being there for me:) i miss you lets have a sleepover soon hehehehehhe. I love you so much!!!</textarea><br>
+    <button class="save-letter" onclick="saveLetter()">Save Letter ✍️</button>
+    <p id="saveMsg"></p>
+  </section>
+
+  <script>
+    // 🎶 Rotating Disk Music Player
+    const disk = document.getElementById('musicDisk');
+    const song = document.getElementById('birthdaySong');
+    let isPlaying = false;
+
+    disk.addEventListener('click', () => {
+      if (!isPlaying) {
+        song.play();
+        disk.classList.add('rotate');
+      } else {
+        song.pause();
+        disk.classList.remove('rotate');
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // 🔌 Circuit Animation
+    function runCircuit() {
+      const leds = ["led1", "led2", "led3", "led4", "led5"].map(id => document.getElementById(id));
+      leds.forEach((led, i) => {
+        setTimeout(() => {
+          led.classList.add('on');
+        }, i * 300);
+      });
+      setTimeout(() => {
+        alert('🎉 Happy Birthday!!!! 🎉');
+      }, leds.length * 300 + 500);
+    }
+
+    // 🍛 Pav Bhaji Game
+    const plate = document.getElementById('plate');
+    const ingredients = document.querySelectorAll('.item');
+    const required = ['Pav','Bhaji','Butter','Onion'];
+    let collected = [];
+
+    ingredients.forEach(item => {
+      item.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', item.getAttribute('data-name'));
+      });
+    });
+
+    plate.addEventListener('dragover', e => {
+      e.preventDefault();
+      plate.classList.add('over');
+    });
+
+    plate.addEventListener('dragleave', () => {
+      plate.classList.remove('over');
+    });
+
+    plate.addEventListener('drop', e => {
+      e.preventDefault();
+      plate.classList.remove('over');
+
+      const name = e.dataTransfer.getData('text/plain');
+      if (!collected.includes(name)) {
+        collected.push(name);
+        const newEl = document.createElement('div');
+        newEl.textContent = name;
+        plate.appendChild(newEl);
+      }
+
+      if (required.every(i => collected.includes(i))) {
+        document.getElementById('gameStatus').textContent = '🎉 Yum! Pav Bhaji is ready! 🎉';
+
+        if (!document.getElementById('pavBhajiImage')) {
+          const img = document.createElement('img');
+          img.id = 'pavBhajiImage';
+          img.src = img.src = 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Pav_bhaji.jpg'; // your image here
+          img.alt = 'Pav Bhaji';
+          plate.appendChild(img);
+          setTimeout(() => img.classList.add('show'), 50);
+        }
+      }
+    });
+
+    // 💌 Letter Saving (LocalStorage)
+    function saveLetter() {
+      const text = document.getElementById('letterText').value;
+      localStorage.setItem('birthdayLetter', text);
+      document.getElementById('saveMsg').textContent = '✅ Letter saved locally!';
+    }
+
+    window.addEventListener('load', () => {
+      const saved = localStorage.getItem('birthdayLetter');
+      if (saved) {
+        document.getElementById('letterText').value = saved;
+      }
+    });
+  </script>
+</body>
+</html>
